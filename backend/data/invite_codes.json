@@ -1,0 +1,83 @@
+{
+  "codes": {
+    "ADMIN2026": {
+      "code": "ADMIN2026",
+      "created_by": "system",
+      "created_at": "2026-06-05 14:15:19",
+      "expires_at": null,
+      "max_uses": 9999,
+      "used_count": 1,
+      "used_by": [
+        {
+          "user_id": "test_user_001",
+          "user_name": "测试用户",
+          "used_at": "2026-06-05 14:20:55"
+        }
+      ],
+      "status": "active",
+      "remark": "系统管理员预置码"
+    },
+    "HOTSPOTVIP": {
+      "code": "HOTSPOTVIP",
+      "created_by": "system",
+      "created_at": "2026-06-05 14:15:19",
+      "expires_at": null,
+      "max_uses": 9999,
+      "used_count": 0,
+      "used_by": [],
+      "status": "active",
+      "remark": "系统管理员预置码"
+    },
+    "CATPAW888": {
+      "code": "CATPAW888",
+      "created_by": "system",
+      "created_at": "2026-06-05 14:15:19",
+      "expires_at": null,
+      "max_uses": 9999,
+      "used_count": 0,
+      "used_by": [],
+      "status": "active",
+      "remark": "系统管理员预置码"
+    },
+    "5TPAEK": {
+      "code": "5TPAEK",
+      "created_by": "admin",
+      "created_at": "2026-06-05 14:20:55",
+      "expires_at": null,
+      "max_uses": 5,
+      "used_count": 0,
+      "used_by": [],
+      "status": "active",
+      "remark": "测试生成"
+    },
+    "6BWD9R": {
+      "code": "6BWD9R",
+      "created_by": "admin",
+      "created_at": "2026-06-05 14:20:55",
+      "expires_at": null,
+      "max_uses": 5,
+      "used_count": 0,
+      "used_by": [],
+      "status": "active",
+      "remark": "测试生成"
+    }
+  },
+  "users": {
+    "test_user_001": {
+      "name": "测试用户",
+      "activated_at": "2026-06-05 14:20:55",
+      "used_code": "ADMIN2026",
+      "role": "user",
+      "login_count": 1,
+      "last_login": "2026-06-05 14:20:55"
+    }
+  },
+  "settings": {
+    "require_invite": true,
+    "code_length": 6,
+    "default_max_uses": 10,
+    "code_expiry_days": 30,
+    "allow_user_generate": true,
+    "user_generate_quota": 3
+  }
+}
