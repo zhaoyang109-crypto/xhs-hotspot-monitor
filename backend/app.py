@@ -3,7 +3,7 @@
 支持抖音、小红书、微博三大平台热点监测 + AI内容生成
 """
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from datetime import datetime
 import os
@@ -12,7 +12,10 @@ import random
 from data_collector import get_collector, PLATFORMS
 from invite_code import get_invite_manager
 
-app = Flask(__name__)
+# 前端静态文件路径
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'frontend')
+
+app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path='')
 CORS(app)
 
 
@@ -814,8 +817,21 @@ def server_error(e):
     }), 500
 
 
+# ==================== 前端静态文件服务 ====================
+@app.route('/')
+def serve_index():
+    return send_from_directory(FRONTEND_DIR, 'index.html')
+
+@app.route('/<path:path>')
+def serve_static(path):
+    file_path = os.path.join(FRONTEND_DIR, path)
+    if os.path.isfile(file_path):
+        return send_from_directory(FRONTEND_DIR, path)
+    return send_from_directory(FRONTEND_DIR, 'index.html')
+
 if __name__ == '__main__':
-    print("""
+    port = int(os.environ.get('PORT', 5001))
+    print(f"""
 ╔══════════════════════════════════════════════════════════╗
 ║     🌐 全网热点监测与智能内容生成平台 v2.0               ║
 ║     Multi-Platform Hotspot Monitor & AI Content Gen       ║
@@ -824,7 +840,7 @@ if __name__ == '__main__':
 ║  AI内容生成: 文案 | 图文脚本 | 短视频脚本                  ║
 ║                                                          ║
 ║  API服务启动中...                                         ║
-║  http://localhost:5000                                    ║
+║  http://0.0.0.0:{port}                                    ║
 ╚══════════════════════════════════════════════════════════╝
     """)
-    app.run(host='0.0.0.0', port=5001, debug=False)
+    app.run(host='0.0.0.0', port=port, debug=False)

@@ -5,7 +5,7 @@
 
 // ==================== 全局配置 ====================
 const CONFIG = {
-    API_BASE: 'http://localhost:5001',
+    API_BASE: window.location.origin,
     REFRESH_INTERVAL: 30 * 60 * 1000,
     INITIAL_LOAD: 20,
     LOAD_MORE_STEP: 15,
