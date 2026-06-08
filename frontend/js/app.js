@@ -103,23 +103,114 @@ function switchView(view) {
     }
 }
 
-// ==================== API 调用 ====================
+// ==================== 内置 Mock 数据（线上无后端时使用） ====================
+const MOCK_DATA = {
+    '/api/hot': () => ({
+        topics: [
+            {rank:1, title:"打工人下班后的治愈时刻", hot_score:71338, likes:50692, comments:1076, platform:"douyin", category:"生活记录", trend:"up", trend_change:28, is_video:true, video_duration:"43s", author:"萌宠乐园", author_fans:"69.3w", publish_time:"2026-06-05 05:55", url:"#", tags:["抖音","生活记录"]},
+            {rank:2, title:"独立游戏|一个人做出的神作", hot_score:69337, likes:49072, comments:1061, platform:"douyin", category:"游戏电竞", trend:"up", trend_change:6, is_video:true, video_duration:"146s", author:"颜值博主", author_fans:"152.7w", publish_time:"2026-06-05 02:27", url:"#", tags:["独立游戏","游戏电竞"]},
+            {rank:3, title:"综艺名场面笑到肚子疼", hot_score:64464, likes:45847, comments:941, platform:"douyin", category:"影视娱乐", trend:"up", trend_change:22, is_video:true, video_duration:"93s", author:"颜值博主", author_fans:"464.7w", publish_time:"2026-06-05 00:37", url:"#", tags:["影视娱乐"]},
+            {rank:4, title:"游戏直播|主播高光时刻混剪", hot_score:62817, likes:44782, comments:914, platform:"douyin", category:"游戏电竞", trend:"up", trend_change:34, is_video:true, video_duration:"68s", author:"美食家老王", author_fans:"29.4w", publish_time:"2026-06-05 00:39", url:"#", tags:["游戏电竞"]},
+            {rank:5, title:"科学实验|在家就能做的物理魔法", hot_score:60107, likes:42499, comments:891, platform:"douyin", category:"知识科普", trend:"up", trend_change:26, is_video:true, video_duration:"105s", author:"美食家老王", author_fans:"46.1w", publish_time:"2026-06-05 17:07", url:"#", tags:["知识科普"]},
+            {rank:6, title:"西餐制作|在家做出米其林水准", hot_score:54761, likes:39054, comments:823, platform:"douyin", category:"美食探店", trend:"up", trend_change:15, is_video:true, video_duration:"120s", author:"美食家老王", author_fans:"38.2w", publish_time:"2026-06-04 22:10", url:"#", tags:["美食探店"]},
+            {rank:7, title:"学生党穿搭|生活费800也能穿出质感", hot_score:51435, likes:36225, comments:756, platform:"douyin", category:"时尚穿搭", trend:"up", trend_change:19, is_video:true, video_duration:"88s", author:"穿搭达人小美", author_fans:"85.3w", publish_time:"2026-06-04 20:30", url:"#", tags:["时尚穿搭"]},
+            {rank:8, title:"纪录片《舌尖上的中国4》开播", hot_score:50125, likes:34993, comments:1205, platform:"weibo", category:"文娱热点", trend:"up", trend_change:42, is_video:false, author:"央视新闻", author_fans:"1.2亿", publish_time:"2026-06-05 08:00", url:"#", tags:["文娱热点","纪录片"]},
+            {rank:9, title:"法律咨询|租房合同避坑指南", hot_score:49823, likes:34690, comments:892, platform:"weibo", category:"生活百科", trend:"up", trend_change:12, is_video:false, author:"法律博主老张", author_fans:"230w", publish_time:"2026-06-04 15:20", url:"#", tags:["生活百科","法律"]},
+            {rank:10, title:"房价涨跌|二手房成交量连续下跌", hot_score:47263, likes:32868, comments:1567, platform:"weibo", category:"财经商业", trend:"down", trend_change:-8, is_video:false, author:"财经观察", author_fans:"560w", publish_time:"2026-06-05 09:00", url:"#", tags:["财经商业","房产"]},
+            {rank:11, title:"选秀节目|出道位预测引发热议", hot_score:43485, likes:30111, comments:2340, platform:"weibo", category:"娱乐八卦", trend:"up", trend_change:56, is_video:false, author:"娱乐圈爆料", author_fans:"890w", publish_time:"2026-06-05 10:30", url:"#", tags:["娱乐八卦"]},
+            {rank:12, title:"恶搞视频|恶搞朋友结果自己先笑了", hot_score:43101, likes:30541, comments:678, platform:"douyin", category:"搞笑段子", trend:"up", trend_change:31, is_video:true, video_duration:"35s", author:"搞笑日常", author_fans:"125w", publish_time:"2026-06-04 18:45", url:"#", tags:["搞笑段子"]},
+            {rank:13, title:"外交动态|王毅外长出访东南亚", hot_score:41631, likes:28978, comments:945, platform:"weibo", category:"国际新闻", trend:"stable", trend_change:2, is_video:false, author:"人民日报", author_fans:"1.5亿", publish_time:"2026-06-05 07:00", url:"#", tags:["国际新闻"]},
+            {rank:14, title:"真人秀|明星私下真实性格暴露", hot_score:40447, likes:28056, comments:1890, platform:"weibo", category:"娱乐八卦", trend:"up", trend_change:18, is_video:false, author:"娱乐扒皮", author_fans:"670w", publish_time:"2026-06-04 21:00", url:"#", tags:["娱乐八卦"]},
+            {rank:15, title:"汇率变动|人民币汇率重回7以内", hot_score:39472, likes:27448, comments:756, platform:"weibo", category:"财经商业", trend:"up", trend_change:5, is_video:false, author:"金融视界", author_fans:"340w", publish_time:"2026-06-05 11:00", url:"#", tags:["财经商业","汇率"]},
+        ]
+    }),
+    '/api/stats': () => ({
+        total_topics: 145, douyin_count: 50, xhs_count: 45, weibo_count: 50,
+        avg_hot_score: 52380, top_category: "生活记录",
+        update_time: new Date().toLocaleString('zh-CN'),
+        platforms: {douyin: {count:50, avg_score:65000, top_keyword:"打工人下班后的治愈时刻"}, xiaohongshu:{count:45,avg_score:52000,top_keyword:"独居女生的精致晚餐"}, weibo:{count:50,avg_score:43000,top_keyword:"纪录片舌尖上的中国4开播"}}
+    }),
+    '/api/trend': () => ({
+        dates: ['05-29','05-30','05-31','06-01','06-02','06-03','06-04'],
+        category_trends: {
+            'douyin_生活记录':{platform:'douyin',category:'生活记录',scores:[62000,68000,64000,71000,69000,72000,71338],trend:'up',change_percent:15.1},
+            'douyin_游戏电竞':{platform:'douyin',category:'游戏电竞',scores:[58000,63000,67000,64000,68000,70000,69337],trend:'up',change_percent:19.5},
+            'xiaohongshu_美食探店':{platform:'xiaohongshu',category:'美食探店',scores:[42000,45000,43000,48000,50000,51000,52500],trend:'up',change_percent:25.0},
+            'weibo_文娱热点':{platform:'weibo',category:'文娱热点',scores:[38000,40000,42000,45000,48000,49000,50125],trend:'up',change_percent:31.9},
+            'weibo_财经商业':{platform:'weibo',category:'财经商业',scores:[40000,42000,41000,45000,46000,48000,47263],trend:'up',change_percent:18.2},
+            'douyin_知识科普':{platform:'douyin',category:'知识科普',scores:[50000,52000,54000,56000,58000,59000,60107],trend:'up',change_percent:20.2}
+        }
+    }),
+    '/api/search': () => ({results:[
+        {title:"美食制作|复刻海底捞秘制底料",hot_score:77706,platform:"douyin",category:"美食探店"},
+        {title:"咖啡拉花新手第一天就成功",hot_score:51200,platform:"xiaohongshu",category:"美食探店"},
+        {title:"饮品特调|便利店调酒火了",hot_score:48900,platform:"douyin",category:"美食探店"}
+    ]}),
+    '/api/hot-keywords': () => ({
+        by_category:{"影视娱乐":[{keyword:"综艺名场面笑到肚子疼",hot_score:64464,likes:45847,platform:"douyin",category:"影视娱乐",trend_change:22}],"游戏电竞":[{keyword:"独立游戏|一个人做出的神作",hot_score:69337,likes:49072,platform:"douyin",category:"游戏电竞",trend_change:6}],"生活记录":[{keyword:"打工人下班后的治愈时刻",hot_score:71338,likes:50692,platform:"douyin",category:"生活记录",trend_change:28}],"知识科普":[{keyword:"科学实验|在家就能做的物理魔法",hot_score:60107,likes:42499,platform:"douyin",category:"知识科普",trend_change:26}],"美食探店":[{keyword:"西餐制作|在家做出米其林水准",hot_score:54761,likes:39054,platform:"douyin",category:"美食探店",trend_change:15}],"时尚穿搭":[{keyword:"学生党穿搭|生活费800也能穿出质感",hot_score:51435,likes:36225,platform:"douyin",category:"时尚穿搭",trend_change:19}]},
+        rising_keywords:[],
+        top_keywords:[
+            {keyword:"打工人下班后的治愈时刻",hot_score:71338,likes:50692,platform:"douyin",category:"生活记录"},
+            {keyword:"独立游戏|一个人做出的神作",hot_score:69337,likes:49072,platform:"douyin",category:"游戏电竞"},
+            {keyword:"综艺名场面笑到肚子疼",hot_score:64464,likes:45847,platform:"douyin",category:"影视娱乐"},
+            {keyword:"游戏直播|主播高光时刻混剪",hot_score:62817,likes:44782,platform:"douyin",category:"游戏电竞"},
+            {keyword:"科学实验|在家就能做的物理魔法",hot_score:60107,likes:42499,platform:"douyin",category:"知识科普"},
+            {keyword:"西餐制作|在家做出米其林水准",hot_score:54761,likes:39054,platform:"douyin",category:"美食探店"},
+            {keyword:"学生党穿搭|生活费800也能穿出质感",hot_score:51435,likes:36225,platform:"douyin",category:"时尚穿搭"},
+            {keyword:"纪录片|《舌尖上的中国4》开播",hot_score:50125,likes:34993,platform:"weibo",category:"文娱热点"},
+            {keyword:"法律咨询|租房合同避坑指南",hot_score:49823,likes:34690,platform:"weibo",category:"生活百科"},
+            {keyword:"房价涨跌|二手房成交量连续下跌",hot_score:47263,likes:32868,platform:"weibo",category:"财经商业"},
+            {keyword:"选秀节目|出道位预测引发热议",hot_score:43485,likes:30111,platform:"weibo",category:"娱乐八卦"},
+            {keyword:"恶搞视频|恶搞朋友结果自己先笑了",hot_score:43101,likes:30541,platform:"douyin",category:"搞笑段子"},
+            {keyword:"外交动态|王毅外长出访东南亚",hot_score:41631,likes:28978,platform:"weibo",category:"国际新闻"},
+            {keyword:"真人秀|明星私下真实性格暴露",hot_score:40447,likes:28056,platform:"weibo",category:"娱乐八卦"},
+            {keyword:"汇率变动|人民币汇率重回7以内",hot_score:39472,likes:27448,platform:"weibo",category:"财经商业"}
+        ],
+        update_time: new Date().toLocaleString('zh-CN')
+    }),
+    '/api/generate-content': () => ({
+        contents:[
+            {platform:"xiaohongshu",title:"小美果园新疆阿克苏苹果汁超乎想象天花板！不接受反驳\ud83d\udd25",content:"\ud83d\ude4c 小美果园新疆阿克苏苹果汁使用报告来啦！\n\n作为一个食品饮料爱好者，我对产品要求还是挺高的。但是这款真的让我眼前一亮\u2728\n\n\ud83c\udf1f 核心亮点：\n\u2022 100%纯天然果汁 0添加无防腐剂\n\u2022 来自新疆阿克苏优质苹果 每一颗精挑细选\n\u2022 原产地直供 新鲜榨取\n\u2022 29.9元超高性价比 入股不亏！\n\n\ud83d\udcb0 价格：29.9-49.9元 \u2013 真的比超市便宜太多\n\ud83e\dd1d 目标人群：25-35岁注重健康的都市白领\n\n真心推荐给大家！越喝越爱上\u2764\ufe0f\n\n#好物推荐 #纯分享 #亲测有效 #无限回购 #新疆阿克苏",tags:["小红书","借势热点"],hot_keyword:"考研上岸后我哭了一整晚"},
+            {platform:"douyin",title:"挑战：用小美果园新疆阿克苏苹果汁完成日常使用，结果惊呆所有人！",content:"\ud83c\udf7f 家人们！今天挑战用小美果园新疆阿克苏苹果汁做一日三餐搭配，结果真的被惊艳到了！\n\n\ud83d\udcaa 第一杯早餐搭配：空腹一杯 清爽解腻\n\ud83c\udf74 第二杯午餐搭配：解辣神器 火锅必备\n\ud83c\udf06 第三杯晚餐搭配：健康代餐 零负担\n\n\ud83d\udce6 重点来了！100%纯天然 0添加 新疆阿克苏原产地直供 只要29.9元！！这性价比真的绝了\n\n打工人 学生党 健康党都给我冲！\n\n#小美果园 #苹果汁 #新疆阿克苏 #健康饮品 #平价好物 #美食测评",tags:["抖音","挑战","测评"],hot_keyword:"打工人下班后的治愈时刻"}
+        ]
+    })
+};
+
+// API调用 - 支持后端优先 + Mock降级
+function _getMockData(endpoint) {
+    for (const key of Object.keys(MOCK_DATA)) {
+        if (endpoint.includes(key.replace('/api/', ''))) {
+            return MOCK_DATA[key]();
+        }
+    }
+    return null;
+}
+
 async function apiFetch(endpoint, params = {}) {
+    // 如果没有后端地址，直接返回 mock 数据
+    if (!CONFIG.API_BASE) {
+        console.log('[Mock]', endpoint, '-> using built-in data');
+        return Promise.resolve(_getMockData(endpoint));
+    }
     const url = new URL(`${CONFIG.API_BASE}${endpoint}`);
     Object.entries(params).forEach(([k, v]) => url.searchParams.append(k, v));
-
     try {
         const res = await fetch(url.toString());
         const json = await res.json();
         if (json.code === 0) return json.data;
         throw new Error(json.message || '请求失败');
     } catch (err) {
-        console.error('API Error:', err);
-        throw err;
+        console.warn('[API Failed]', endpoint, '-> falling back to mock data');
+        return _getMockData(endpoint);
     }
 }
 
 async function apiPost(endpoint, body) {
+    // 如果没有后端地址，直接返回 mock 数据
+    if (!CONFIG.API_BASE) {
+        console.log('[Mock POST]', endpoint, '-> using built-in data');
+        return Promise.resolve(_getMockData(endpoint));
+    }
     try {
         const res = await fetch(`${CONFIG.API_BASE}${endpoint}`, {
             method: 'POST',
@@ -130,8 +221,8 @@ async function apiPost(endpoint, body) {
         if (json.code === 0) return json.data;
         throw new Error(json.message || '请求失败');
     } catch (err) {
-        console.error('API Error:', err);
-        throw err;
+        console.warn('[API POST Failed]', endpoint, '-> falling back to mock data');
+        return _getMockData(endpoint);
     }
 }
 
