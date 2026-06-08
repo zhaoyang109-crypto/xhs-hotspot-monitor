@@ -531,10 +531,12 @@ def get_hot_keywords():
     platform = request.args.get('platform', 'all')
     category = request.args.get('category')
     limit = min(int(request.args.get('limit', 20)), 50)
+    force_refresh = request.args.get('refresh', '').lower() == 'true'
     data = collector.get_hot_keywords_for_content_generation(
         platform=platform,
         category=category,
-        limit=limit
+        limit=limit,
+        force_refresh=force_refresh
     )
     return jsonify({
         "code": 0,

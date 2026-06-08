@@ -17,13 +17,13 @@
             <span class="badge live-badge">LIVE</span>
         </div>
 
-        <!-- 主导航标签 -->
+        <!-- 功能区标签（同一页面内切换视图模式） -->
         <div class="nav-tabs">
-            <button class="nav-tab active" data-page="dashboard" onclick="switchPage('dashboard')">
-                <i class="fas fa-chart-line"></i> 热点看板
+            <button class="nav-tab active" data-view="monitor" onclick="switchView('monitor')">
+                <i class="fas fa-chart-line"></i> 热点监测
             </button>
-            <button class="nav-tab" data-page="studio" onclick="switchPage('studio')">
-                <i class="fas fa-wand-magic-sparkles"></i> 内容工坊
+            <button class="nav-tab" data-view="create" onclick="switchView('create')">
+                <i class="fas fa-wand-magic-sparkles"></i> 内容创作
             </button>
         </div>
 
@@ -35,9 +35,10 @@
         </div>
     </nav>
 
-    <!-- ==================== 页面1: 热点看板 ==================== -->
-    <main class="main-content" id="page-dashboard">
-        <!-- 平台切换器 -->
+    <!-- ==================== 统一主页面 ==================== -->
+    <main class="main-content" id="mainPage">
+
+        <!-- ====== 顶部公共区域：平台切换 + 搜索 ====== -->
         <section class="platform-switcher">
             <div class="platform-tabs" id="platformTabs">
                 <button class="plat-tab active" data-platform="all" onclick="switchPlatform('all')">
@@ -68,274 +69,280 @@
             </div>
         </section>
 
-        <!-- 顶部统计卡片 -->
-        <section class="stats-section" id="statsSection">
-            <div class="stat-card stat-likes">
-                <div class="stat-icon"><i class="fas fa-heart"></i></div>
-                <div class="stat-info">
-                    <span class="stat-value" id="totalLikes">--</span>
-                    <span class="stat-label">总点赞量</span>
-                </div>
-                <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
-            </div>
-            <div class="stat-card stat-comments">
-                <div class="stat-icon"><i class="fas fa-comment-dots"></i></div>
-                <div class="stat-info">
-                    <span class="stat-value" id="totalComments">--</span>
-                    <span class="stat-label">总评论数</span>
-                </div>
-                <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
-            </div>
-            <div class="stat-card stat-collects">
-                <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
-                <div class="stat-info">
-                    <span class="stat-value" id="totalCollects">--</span>
-                    <span class="stat-label">总收藏数</span>
-                </div>
-                <div class="stat-trend stable"><i class="fas fa-minus"></i></div>
-            </div>
-            <div class="stat-card stat-topics">
-                <div class="stat-icon"><i class="fas fa-fire"></i></div>
-                <div class="stat-info">
-                    <span class="stat-value" id="totalTopics">--</span>
-                    <span class="stat-label">热点话题</span>
-                </div>
-                <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
-            </div>
-            <div class="stat-card stat-rising">
-                <div class="stat-icon"><i class="fas fa-rocket"></i></div>
-                <div class="stat-info">
-                    <span class="stat-value" id="risingCount">--</span>
-                    <span class="stat-label">上升趋势</span>
-                </div>
-                <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
-            </div>
-        </section>
+        <!-- ====== 视图A: 热点监测 ====== -->
+        <div id="viewMonitor" class="view-panel">
 
-        <!-- 分类标签栏 -->
-        <section class="category-bar">
-            <div class="category-tabs" id="categoryTabs">
-                <button class="cat-tab active" data-category="全部"><i class="fas fa-globe"></i> 全部</button>
-            </div>
-        </section>
-
-        <!-- 主内容布局 -->
-        <div class="content-grid">
-            <!-- 左侧：热点榜单 -->
-            <section class="hot-list-panel panel">
-                <div class="panel-header">
-                    <h2><i class="fas fa-ranking-star"></i> 实时热点榜 <span class="platform-label" id="currentPlatformLabel">全平台</span></h2>
-                    <div class="panel-actions">
-                        <select id="sortSelect" class="sort-select">
-                            <option value="rank">按排名</option>
-                            <option value="likes">按点赞</option>
-                            <option value="comments">按评论</option>
-                            <option value="collects">按收藏</option>
-                            <option value="hot_score">按热度分</option>
-                        </select>
+            <!-- 顶部统计卡片 -->
+            <section class="stats-section" id="statsSection">
+                <div class="stat-card stat-likes">
+                    <div class="stat-icon"><i class="fas fa-heart"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalLikes">--</span>
+                        <span class="stat-label">总点赞量</span>
                     </div>
+                    <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
                 </div>
-                <div class="hot-list" id="hotList">
-                    <div class="loading-skeleton">
-                        <div class="skeleton-item"></div>
-                        <div class="skeleton-item"></div>
-                        <div class="skeleton-item"></div>
-                        <div class="skeleton-item"></div>
-                        <div class="skeleton-item"></div>
+                <div class="stat-card stat-comments">
+                    <div class="stat-icon"><i class="fas fa-comment-dots"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalComments">--</span>
+                        <span class="stat-label">总评论数</span>
                     </div>
+                    <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
                 </div>
-                <div class="load-more-wrap">
-                    <button class="load-more-btn" id="loadMoreBtn">加载更多 <i class="fas fa-chevron-down"></i></button>
+                <div class="stat-card stat-collects">
+                    <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalCollects">--</span>
+                        <span class="stat-label">总收藏数</span>
+                    </div>
+                    <div class="stat-trend stable"><i class="fas fa-minus"></i></div>
+                </div>
+                <div class="stat-card stat-topics">
+                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalTopics">--</span>
+                        <span class="stat-label">热点话题</span>
+                    </div>
+                    <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
+                </div>
+                <div class="stat-card stat-rising">
+                    <div class="stat-icon"><i class="fas fa-rocket"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="risingCount">--</span>
+                        <span class="stat-label">上升趋势</span>
+                    </div>
+                    <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
                 </div>
             </section>
 
-            <!-- 右侧面板 -->
-            <aside class="side-panel">
-                <!-- 趋势图表 -->
-                <div class="panel trend-panel">
-                    <div class="panel-header">
-                        <h2><i class="fas fa-chart-area"></i> 热度趋势</h2>
-                        <select id="trendDaysSelect" class="mini-select">
-                            <option value="7">近7天</option>
-                            <option value="3">近3天</option>
-                        </select>
-                    </div>
-                    <div class="chart-container">
-                        <canvas id="trendChart"></canvas>
-                    </div>
+            <!-- 分类标签栏 -->
+            <section class="category-bar">
+                <div class="category-tabs" id="categoryTabs">
+                    <button class="cat-tab active" data-category="全部"><i class="fas fa-globe"></i> 全部</button>
                 </div>
+            </section>
 
-                <!-- 快速上升话题 -->
-                <div class="panel rising-panel">
+            <!-- 主内容布局：左侧榜单 + 右侧分析 -->
+            <div class="content-grid">
+                <!-- 左侧：热点榜单 -->
+                <section class="hot-list-panel panel">
                     <div class="panel-header">
-                        <h2><i class="fas fa-rocket"></i> 🚀 热度飙升</h2>
+                        <h2><i class="fas fa-ranking-star"></i> 实时热点榜 <span class="platform-label" id="currentPlatformLabel">全平台</span></h2>
+                        <div class="panel-actions">
+                            <select id="sortSelect" class="sort-select">
+                                <option value="rank">按排名</option>
+                                <option value="likes">按点赞</option>
+                                <option value="comments">按评论</option>
+                                <option value="collects">按收藏</option>
+                                <option value="hot_score">按热度分</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="rising-list" id="risingList"></div>
-                </div>
+                    <div class="hot-list" id="hotList">
+                        <div class="loading-skeleton">
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                        </div>
+                    </div>
+                    <div class="load-more-wrap">
+                        <button class="load-more-btn" id="loadMoreBtn">加载更多 <i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </section>
 
-                <!-- 平台对比 -->
-                <div class="panel compare-panel">
-                    <div class="panel-header">
-                        <h2><i class="fas fa-scale-balanced"></i> 平台热度对比</h2>
+                <!-- 右侧面板 -->
+                <aside class="side-panel">
+                    <!-- 趋势图表 -->
+                    <div class="panel trend-panel">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-chart-area"></i> 热度趋势</h2>
+                            <select id="trendDaysSelect" class="mini-select">
+                                <option value="7">近7天</option>
+                                <option value="3">近3天</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
                     </div>
-                    <div class="chart-container small">
-                        <canvas id="compareChart"></canvas>
+
+                    <!-- 快速上升话题 -->
+                    <div class="panel rising-panel">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-rocket"></i> 🚀 热度飙升</h2>
+                        </div>
+                        <div class="rising-list" id="risingList"></div>
                     </div>
-                </div>
-            </aside>
+
+                    <!-- 平台对比 -->
+                    <div class="panel compare-panel">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-scale-balanced"></i> 平台热度对比</h2>
+                        </div>
+                        <div class="chart-container small">
+                            <canvas id="compareChart"></canvas>
+                        </div>
+                    </div>
+                </aside>
+            </div>
         </div>
-    </main>
 
-    <!-- ==================== 页面2: 内容生成工作台 ==================== -->
-    <main class="main-content studio-page" id="page-studio" style="display:none;">
-        <div class="studio-layout">
-            <!-- 左侧：输入表单 -->
-            <div class="studio-input-section">
-                <div class="panel studio-panel">
-                    <div class="panel-header">
-                        <h2><i class="fas fa-store"></i> 商家/产品信息</h2>
+        <!-- ====== 视图B: 内容创作（同一页面，不同布局） ====== -->
+        <div id="viewCreate" class="view-panel" style="display:none;">
+            <div class="create-layout">
+                <!-- 左侧：输入表单 + 热点推荐 -->
+                <div class="create-left">
+                    <!-- 产品信息表单 -->
+                    <div class="panel studio-panel">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-store"></i> 商家/产品信息</h2>
+                            <span class="form-hint">填写后一键生成多平台营销内容</span>
+                        </div>
+                        <div class="form-body">
+                            <div class="form-group">
+                                <label><i class="fas fa-box"></i> 产品名称 <span class="required">*</span></label>
+                                <input type="text" id="productName" placeholder="例如：小美果园新疆阿克苏苹果汁" class="form-input">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label><i class="fas fa-trademark"></i> 品牌名称</label>
+                                    <input type="text" id="brandName" placeholder="例如：小美果园" class="form-input">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label><i class="fas fa-building"></i> 行业类型</label>
+                                    <select id="businessType" class="form-input form-select">
+                                        <option value="">请选择</option>
+                                        <option value="食品饮料">食品饮料</option>
+                                        <option value="美妆护肤">美妆护肤</option>
+                                        <option value="服装服饰">服装服饰</option>
+                                        <option value="家居生活">家居生活</option>
+                                        <option value="数码3C">数码3C</option>
+                                        <option value="母婴亲子">母婴亲子</option>
+                                        <option value="运动健身">运动健身</option>
+                                        <option value="教育培训">教育培训</option>
+                                        <option value="旅游出行">旅游出行</option>
+                                        <option value="餐饮美食">餐饮美食</option>
+                                        <option value="游戏娱乐">游戏娱乐</option>
+                                        <option value="金融理财">金融理财</option>
+                                        <option value="汽车出行">汽车出行</option>
+                                        <option value="其他">其他</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-tags"></i> 产品卖点（每行一个）</label>
+                                <textarea id="sellingPoints" placeholder="例如：&#10;100%纯天然果汁 0添加无防腐剂&#10;来自新疆阿克苏优质苹果 每一颗精挑细选&#10;原产地直供 新鲜榨取" class="form-textarea" rows="4"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label><i class="fas fa-users"></i> 目标受众</label>
+                                    <input type="text" id="targetAudience" placeholder="例如：25-35岁注重健康的都市白领" class="form-input">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label><i class="fas fa-yen-sign"></i> 价格区间</label>
+                                    <input type="text" id="priceRange" placeholder="例如：29.9-49.9元" class="form-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-star"></i> 核心亮点</label>
+                                <input type="text" id="uniqueFeature" placeholder="一句话描述最大差异化优势" class="form-input">
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- 平台选择 + 风格 -->
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label><i class="fas fa-desktop"></i> 生成平台</label>
+                                    <div class="platform-checkboxes-inline" id="platformCheckboxes">
+                                        <label class="checkbox-label-sm checked">
+                                            <input type="checkbox" value="xiaohongshu" checked>
+                                            <span class="checkbox-custom-sm xhs"><i class="fas fa-book-open"></i> 小红书</span>
+                                        </label>
+                                        <label class="checkbox-label-sm checked">
+                                            <input type="checkbox" value="douyin" checked>
+                                            <span class="checkbox-custom-sm dy"><i class="fas fa-music"></i> 抖音</span>
+                                        </label>
+                                        <label class="checkbox-label-sm">
+                                            <input type="checkbox" value="weibo">
+                                            <span class="checkbox-custom-sm wb"><i class="fas fa-weibo"></i> 微博</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label><i class="fas fa-palette"></i> 文案风格</label>
+                                    <div class="tone-options" id="toneOptions">
+                                        <button class="tone-btn active" data-tone="活泼亲切">😊 活泼</button>
+                                        <button class="tone-btn" data-tone="专业严谨">📚 专业</button>
+                                        <button class="tone-btn" data-tone="幽默搞笑">😂 幽默</button>
+                                        <button class="tone-btn" data-tone="文艺清新">🌿 文艺</button>
+                                        <button class="tone-btn" data-tone="硬核测评">🔬 测评</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="toggle-row" style="justify-content:space-between;">
+                                    <span><i class="fas fa-fire-flame-curved"></i> 结合当前热点趋势借势营销</span>
+                                    <label class="toggle-switch" style="margin:0;">
+                                        <input type="checkbox" id="useHotKeywords" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </label>
+                            </div>
+
+                            <button class="generate-btn" id="generateBtn" onclick="generateContent()">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                                一键生成内容
+                            </button>
+                        </div>
                     </div>
-                    <div class="form-body">
-                        <div class="form-group">
-                            <label><i class="fas fa-box"></i> 产品名称 <span class="required">*</span></label>
-                            <input type="text" id="productName" placeholder="例如：小美果园苹果汁" class="form-input">
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group flex-1">
-                                <label><i class="fas fa-trademark"></i> 品牌名称</label>
-                                <input type="text" id="brandName" placeholder="例如：小美果园" class="form-input">
-                            </div>
-                            <div class="form-group flex-1">
-                                <label><i class="fas fa-building"></i> 行业/商家类型</label>
-                                <select id="businessType" class="form-input form-select">
-                                    <option value="">请选择</option>
-                                    <option value="食品饮料">食品饮料</option>
-                                    <option value="美妆护肤">美妆护肤</option>
-                                    <option value="服装服饰">服装服饰</option>
-                                    <option value="家居生活">家居生活</option>
-                                    <option value="数码3C">数码3C</option>
-                                    <option value="母婴亲子">母婴亲子</option>
-                                    <option value="运动健身">运动健身</option>
-                                    <option value="教育培训">教育培训</option>
-                                    <option value="旅游出行">旅游出行</option>
-                                    <option value="餐饮美食">餐饮美食</option>
-                                    <option value="游戏娱乐">游戏娱乐</option>
-                                    <option value="金融理财">金融理财</option>
-                                    <option value="汽车出行">汽车出行</option>
-                                    <option value="其他">其他</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label><i class="fas fa-tags"></i> 产品卖点（每行一个）</label>
-                            <textarea id="sellingPoints" placeholder="例如：&#10;100%纯天然果汁&#10;0添加无防腐剂&#10;来自新疆阿克苏优质苹果" class="form-textarea" rows="4"></textarea>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group flex-1">
-                                <label><i class="fas fa-users"></i> 目标受众</label>
-                                <input type="text" id="targetAudience" placeholder="例如：25-35岁都市白领女性" class="form-input">
-                            </div>
-                            <div class="form-group flex-1">
-                                <label><i class="fas fa-yen-sign"></i> 价格区间</label>
-                                <input type="text" id="priceRange" placeholder="例如：29.9-49.9元" class="form-input">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label><i class="fas fa-star"></i> 核心差异化特点</label>
-                            <input type="text" id="uniqueFeature" placeholder="一句话描述最大亮点" class="form-input">
-                        </div>
 
-                        <hr class="form-divider">
+                    <!-- 当前热点推荐（可借势） -->
+                    <div class="panel hot-rec-panel">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-fire"></i> 🔥 可借势热点</h2>
+                            <button class="mini-btn" onclick="refreshHotKeywords()"><i class="fas fa-refresh"></i> 刷新</button>
+                        </div>
+                        <div class="hot-keywords-grid" id="hotKeywordsGrid">
+                            <div class="loading-skeleton-text"><p>加载中...</p></div>
+                        </div>
+                    </div>
+                </div>
 
-                        <div class="form-group">
-                            <label><i class="fas fa-desktop"></i> 生成内容平台（可多选）</label>
-                            <div class="platform-checkboxes" id="platformCheckboxes">
-                                <label class="checkbox-label checked">
-                                    <input type="checkbox" value="xiaohongshu" checked>
-                                    <span class="checkbox-custom xhs"><i class="fas fa-book-open"></i> 小红书文案</span>
-                                </label>
-                                <label class="checkbox-label checked">
-                                    <input type="checkbox" value="douyin" checked>
-                                    <span class="checkbox-custom dy"><i class="fas fa-music"></i> 抖音脚本</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" value="weibo">
-                                    <span class="checkbox-custom wb"><i class="fas fa-weibo"></i> 微博博文</span>
-                                </label>
+                <!-- 右侧：生成结果 -->
+                <div class="create-right">
+                    <!-- 生成结果区域 -->
+                    <div class="panel result-panel" id="resultPanel" style="display:none;">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-sparkles"></i> ✨ 生成结果</h2>
+                            <div class="result-actions">
+                                <button class="mini-btn" onclick="copyAllContent()"><i class="fas fa-copy"></i> 复制全部</button>
                             </div>
                         </div>
+                        <div class="result-tabs" id="resultTabs"></div>
+                        <div class="result-body" id="resultBody"></div>
+                    </div>
 
-                        <div class="form-group">
-                            <label><i class="fas fa-fire-flame-curved"></i> 结合热点趋势</label>
-                            <div class="toggle-row">
-                                <label class="toggle-switch">
-                                    <input type="checkbox" id="useHotKeywords" checked>
-                                    <span class="toggle-slider"></span>
-                                </label>
-                                <span class="toggle-label">自动匹配当前热门话题关键词</span>
-                            </div>
+                    <!-- 空状态提示 -->
+                    <div class="empty-studio-state" id="emptyStudioState">
+                        <div class="empty-studio-icon">✨</div>
+                        <h3>AI 智能内容生成</h3>
+                        <p>在左侧填写产品/商家信息<br>一键生成适配多平台的营销文案</p>
+                        <div class="feature-hints">
+                            <div class="hint-item"><i class="fas fa-bolt"></i> 智能结合热点趋势</div>
+                            <div class="hint-item"><i class="fas fa-mobile-screen"></i> 多平台自动适配</div>
+                            <div class="hint-item"><i class="fas fa-hashtag"></i> 自动生成热门标签</div>
+                            <div class="hint-item"><i class="fas fa-image"></i> 图文/视频创作建议</div>
                         </div>
-
-                        <div class="form-group">
-                            <label><i class="fas fa-palette"></i> 文案风格</label>
-                            <div class="tone-options" id="toneOptions">
-                                <button class="tone-btn active" data-tone="活泼亲切">😊 活泼亲切</button>
-                                <button class="tone-btn" data-tone="专业严谨">📚 专业严谨</button>
-                                <button class="tone-btn" data-tone="幽默搞笑">😂 幽默搞笑</button>
-                                <button class="tone-btn" data-tone="文艺清新">🌿 文艺清新</button>
-                                <button class="tone-btn" data-tone="硬核测评">🔬 硬核测评</button>
-                            </div>
-                        </div>
-
-                        <button class="generate-btn" id="generateBtn" onclick="generateContent()">
-                            <i class="fas fa-wand-magic-sparkles"></i>
-                            一键生成内容
-                        </button>
                     </div>
                 </div>
             </div>
-
-            <!-- 右侧：生成结果 + 热点推荐 -->
-            <div class="studio-output-section">
-                <!-- 当前热点推荐 -->
-                <div class="panel hot-rec-panel">
-                    <div class="panel-header">
-                        <h2><i class="fas fa-fire"></i> 当前热点推荐（可借势）</h2>
-                        <button class="mini-btn" onclick="refreshHotKeywords()"><i class="fas fa-refresh"></i> 刷新</button>
-                    </div>
-                    <div class="hot-keywords-grid" id="hotKeywordsGrid">
-                        <div class="loading-skeleton-text">
-                            <p>加载中...</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 生成结果区域 -->
-                <div class="panel result-panel" id="resultPanel" style="display:none;">
-                    <div class="panel-header">
-                        <h2><i class="fas fa-sparkles"></i> 生成结果</h2>
-                        <div class="result-actions">
-                            <button class="mini-btn" onclick="copyAllContent()"><i class="fas fa-copy"></i> 复制全部</button>
-                        </div>
-                    </div>
-                    <div class="result-tabs" id="resultTabs"></div>
-                    <div class="result-body" id="resultBody"></div>
-                </div>
-
-                <!-- 空状态提示 -->
-                <div class="empty-studio-state" id="emptyStudioState">
-                    <div class="empty-studio-icon">✨</div>
-                    <h3>AI内容生成工作台</h3>
-                    <p>填写左侧的产品/商家信息，<br>一键生成适配多平台的营销文案和脚本</p>
-                    <div class="feature-hints">
-                        <div class="hint-item"><i class="fas fa-bolt"></i> 智能结合当前热点趋势</div>
-                        <div class="hint-item"><i class="fas fa-mobile-screen"></i> 多平台内容自动适配</div>
-                        <div class="hint-item"><i class="fas fa-hashtag"></i> 自动生成热门标签</div>
-                        <div class="hint-item"><i class="fas fa-image"></i> 图文/视频创作建议</div>
-                    </div>
-                </div>
-            </div>
         </div>
+
     </main>
 
     <!-- 详情弹窗 -->
@@ -353,9 +360,10 @@
             <button class="close-search" id="closeSearch">&times;</button>
         </div>
         <div class="search-results-body" id="searchResultsBody"></div>
+    </div>
 
     <!-- 回到顶部 -->
-    <!-- 回到顶部 -->
+    <button class="back-to-top" id="backToTop">
         <i class="fas fa-chevron-up"></i>
     </button>
 

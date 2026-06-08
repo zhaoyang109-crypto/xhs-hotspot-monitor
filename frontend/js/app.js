@@ -5,7 +5,7 @@
 
 // ==================== 全局配置 ====================
 const CONFIG = {
-    API_BASE: window.location.origin,
+    API_BASE: 'http://localhost:5001',
     REFRESH_INTERVAL: 30 * 60 * 1000,
     INITIAL_LOAD: 20,
     LOAD_MORE_STEP: 15,
@@ -32,7 +32,7 @@ const state = {
     distChart: null,
     detailTrendChart: null,
     isLoading: false,
-    currentPage: 'dashboard',
+    currentView: 'monitor',
     generatedContents: [],
     selectedTone: '活泼亲切',
 };
@@ -82,21 +82,21 @@ function debounce(fn, delay = 300) {
     };
 }
 
-// ==================== 页面切换 ====================
-function switchPage(page) {
-    state.currentPage = page;
+// ==================== 视图切换（同一页面内切换） ====================
+function switchView(view) {
+    state.currentView = view;
 
     // 更新导航标签
     document.querySelectorAll('.nav-tab').forEach(tab => {
-        tab.classList.toggle('active', tab.dataset.page === page);
+        tab.classList.toggle('active', tab.dataset.view === view);
     });
 
-    // 切换页面显示
-    document.getElementById('page-dashboard').style.display = page === 'dashboard' ? '' : 'none';
-    document.getElementById('page-studio').style.display = page === 'studio' ? '' : 'none';
+    // 切换视图显示
+    document.getElementById('viewMonitor').style.display = view === 'monitor' ? '' : 'none';
+    document.getElementById('viewCreate').style.display = view === 'create' ? '' : 'none';
 
-    // 如果进入工作台，加载热点关键词
-    if (page === 'studio') {
+    // 切换到创作视图时加载热点关键词
+    if (view === 'create') {
         loadHotKeywords();
     }
 }
@@ -1177,11 +1177,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }, CONFIG.REFRESH_INTERVAL);
 });
 
-// 文案风格选择
+// 文案风格选择 + 复选框样式切换
 document.addEventListener('click', (e) => {
+    // 风格按钮
     if (e.target.closest('.tone-btn')) {
         document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
         e.target.closest('.tone-btn').classList.add('active');
         state.selectedTone = e.target.closest('.tone-btn').dataset.tone;
+    }
+
+    // 平台复选框（支持两种尺寸：checkbox-label 和 checkbox-label-sm）
+    const checkboxLabel = e.target.closest('.checkbox-label, .checkbox-label-sm');
+    if (checkboxLabel) {
+        const cb = checkboxLabel.querySelector('input[type="checkbox"]');
+        if (cb) {
+            cb.checked = !cb.checked;
+            checkboxLabel.classList.toggle('checked', cb.checked);
+        }
     }
 });
